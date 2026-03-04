@@ -8,7 +8,9 @@ export const proxy = clerkMiddleware(async (auth, request) => {
 }, {
   authorizedParties: [
     "https://voixnotes.com",
-    ...(process.env.NODE_ENV === "development" ? ["http://localhost:3000"] : []),
+    ...(process.env.NODE_ENV === "development"
+      ? ["http://localhost:3000", "http://localhost:3001"]
+      : []),
   ],
 });
 
