@@ -24,6 +24,13 @@ self.addEventListener("fetch", (event) => {
   // Only cache http/https requests
   if (!event.request.url.startsWith("http")) return;
 
+  // Never cache navigation requests (HTML pages) — let Next.js handle routing
+  if (event.request.mode === "navigate") return;
+
+  // Never cache Clerk auth requests
+  const url = new URL(event.request.url);
+  if (url.hostname.includes("clerk") || url.pathname.startsWith("/sign-in") || url.pathname.startsWith("/sign-up")) return;
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
